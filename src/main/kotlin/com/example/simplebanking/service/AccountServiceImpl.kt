@@ -41,17 +41,17 @@ class AccountServiceImpl(private val accountRepository: AccountRepository) : Acc
         val existingFrom = getAccountById(transfer.fromAccountId)
         val existingTo = getAccountById(transfer.toAccountId)
 
-        if (existingFrom == null || existingTo == null) {
-            return false
+        return if (existingFrom == null || existingTo == null) {
+            false
         } else {
             if (existingFrom.balance >= transfer.amount) {
                 val newExistingBalance = existingFrom.balance - transfer.amount
                 val newToBalance = existingTo.balance + transfer.amount
                 accountRepository.save(existingFrom.copy(balance = newExistingBalance))
                 accountRepository.save(existingTo.copy(balance = newToBalance))
-                return true
+                true
             } else {
-                return false
+                false
             }
         }
     }
