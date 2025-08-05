@@ -1,0 +1,10 @@
+[
+  {
+    "id": "account1",
+    "balance": 1000.00
+  },
+  {
+    "id": "account2",
+    "balance": 0
+  }
+]
